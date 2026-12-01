@@ -1,87 +1,65 @@
-import React, { useState } from 'react'
-import { projects } from '../../data/projects'
-import type { ProjectItem } from '../../types'
-import { SectionHeading } from '../UI/SectionHeading'
-import { ProjectCard } from './ProjectCard'
-import { ProjectModal } from './ProjectModal'
-import { SuperbillComparison } from './SuperbillComparison'
+import React, { useMemo, useState } from 'react';
+import { Code2 } from 'lucide-react';
+import { academicProjects, getConfirmedProfessionalProjects } from '../../data/projects';
+import type { PortfolioProject } from '../../types';
+import { SectionHeading } from '../UI/SectionHeading';
+import { ProjectCard } from './ProjectCard';
+import { ProjectModal } from './ProjectModal';
 
 export const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
-  const [filter, setFilter] = useState<string>('all')
-
-  const categories = ['all', 'AI & GenAI', 'Full Stack & Analytics', 'Performance Engineering']
-
-  const filteredProjects = projects.filter((project) => {
-    if (filter === 'all') return true
-    if (filter === 'AI & GenAI')
-      return project.category.includes('AI') || project.category.includes('Recruitment')
-    if (filter === 'Full Stack & Analytics')
-      return (
-        project.category.includes('Restaurant') ||
-        project.category.includes('Platform') ||
-        project.category.includes('Geolocation') ||
-        project.category.includes('Analytics')
-      )
-    if (filter === 'Performance Engineering')
-      return project.category.includes('Performance') || project.category.includes('Optimization')
-    return true
-  })
+  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const professionalEntries = useMemo(() => getConfirmedProfessionalProjects(), []);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="projects"
+      className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-[#101A2B]/40 border-y border-[#60A5FA]/10"
+    >
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
-          badge="PORTFOLIO INNOVATIONS"
-          title="Things I've"
-          highlight="Built"
-          subtitle="Turning ideas into intelligent products. Real-world applications, AI agent tools, and low-latency system optimizations."
+          eyebrow="Featured Work"
+          title="SELECTED WORK &"
+          highlight="ENGINEERING PROJECTS"
+          subtitle="From academic concepts to practical software solutions."
         />
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 capitalize cursor-pointer ${
-                filter === cat
-                  ? 'bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white shadow-md shadow-violet-600/30'
-                  : 'glass-panel text-[#A1A1B5] hover:text-white border-white/5 hover:border-violet-500/30'
-              }`}
-            >
-              {cat === 'all' ? `All Projects (${projects.length})` : cat}
-            </button>
-          ))}
-        </div>
+        {/* Confirmed Professional C# / .NET Projects (shown prominently once configured) */}
+        {professionalEntries.length > 0 && (
+          <div className="mb-14 space-y-6">
+            <div className="flex items-center gap-2 text-xs font-mono-code uppercase tracking-wider text-[#06B6D4]">
+              <Code2 className="w-4 h-4" />
+              <span>Professional C# / .NET Case Studies</span>
+            </div>
+            <div className="space-y-8">
+              {professionalEntries.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onInspect={setSelectedProject}
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {filteredProjects.map((project, idx) => (
+        {/* Documented Academic & Application Projects */}
+        <div className="space-y-8">
+          {academicProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
-              onSelect={setSelectedProject}
-              index={idx}
+              index={index + professionalEntries.length}
+              onInspect={setSelectedProject}
             />
           ))}
         </div>
-
-        {/* Featured Live Benchmark Tool: Superbill Optimization Interactive Profiler */}
-        <div className="mt-8">
-          <SuperbillComparison />
-        </div>
-
-        {/* Modal for In-depth Architecture & Problem/Solution Breakdown */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
-  )
-}
+  );
+};

@@ -1,116 +1,153 @@
-import React, { useEffect, useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Smartphone, Globe, Activity, Layers } from 'lucide-react'
-import { SectionHeading } from '../UI/SectionHeading'
-import { highlightsData } from '../../data/highlights'
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Award, BadgeCheck, Calendar, FileCheck2, Medal, Trophy } from 'lucide-react';
+import { achievementEntries, journeyHighlights } from '../../data/achievements';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import type { AchievementEntry } from '../../types';
+import { SectionHeading } from '../UI/SectionHeading';
+import { SpotlightCard } from '../UI/SpotlightCard';
 
-// Verified Counter Component with trigger on scroll
-const Counter: React.FC<{ target: number; suffix?: string; duration?: number }> = ({
-  target,
-  suffix = '',
-  duration = 1500,
+const AnimatedMetricValue: React.FC<{ value: number; suffix: string }> = ({
+  value,
+  suffix
 }) => {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-50px' })
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [displayValue, setDisplayValue] = useState(prefersReducedMotion ? value : 0);
 
   useEffect(() => {
-    if (!inView) return
+    if (prefersReducedMotion || !isInView) return;
 
-    let start = 0
-    const stepTime = 20
-    const totalSteps = duration / stepTime
-    const increment = target / totalSteps
+    const durationMs = 950;
+    const startTime = performance.now();
+    let frameId = 0;
 
-    const timer = setInterval(() => {
-      start += increment
-      if (start >= target) {
-        setCount(target)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(start))
+    const step = (now: number) => {
+      const progress = Math.min((now - startTime) / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(Math.round(eased * value));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
       }
-    }, stepTime)
+    };
 
-    return () => clearInterval(timer)
-  }, [inView, target, duration])
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [isInView, prefersReducedMotion, value]);
+
+  const renderedValue = prefersReducedMotion ? value : displayValue;
 
   return (
     <span ref={ref}>
-      {count}
+      {renderedValue}
       {suffix}
     </span>
-  )
-}
-
-const iconMap: Record<string, React.ReactNode> = {
-  Smartphone: <Smartphone className="w-6 h-6 text-purple-400" />,
-  Globe: <Globe className="w-6 h-6 text-indigo-400" />,
-  Gauge: <Activity className="w-6 h-6 text-cyan-400" />,
-  Layers: <Layers className="w-6 h-6 text-pink-400" />,
-}
+  );
+};
 
 export const Achievements: React.FC = () => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const getCategoryIcon = (category: AchievementEntry['category']) => {
+    switch (category) {
+      case 'Award':
+        return <Award className="w-5 h-5 text-[#06B6D4]" />;
+      case 'Certificate':
+        return <FileCheck2 className="w-5 h-5 text-[#60A5FA]" />;
+      case 'Diploma':
+        return <BadgeCheck className="w-5 h-5 text-[#8B5CF6]" />;
+      case 'Merit':
+        return <Medal className="w-5 h-5 text-[#60A5FA]" />;
+      case 'Competition':
+        return <Trophy className="w-5 h-5 text-[#06B6D4]" />;
+    }
+  };
+
   return (
-    <section className="py-20 relative overflow-hidden bg-[#0a0a16]/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeading
-          badge="PROVEN METRICS"
-          title="Engineering That"
-          highlight="Makes a Difference"
-          subtitle="Measurable production achievements across cross-platform engineering, performance optimization, and architectural breadth."
-        />
+    <section id="achievements" className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-20">
+        {/* Awards & Achievements */}
+        <div>
+          <SectionHeading
+            eyebrow="Awards & Honours"
+            title="RECOGNITION &"
+            highlight="ACHIEVEMENTS"
+            subtitle="Documented awards, certifications, merit recognitions, and competitive accomplishments."
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {highlightsData.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-panel glass-panel-hover p-6 sm:p-7 rounded-2xl border-white/10 relative overflow-hidden group flex flex-col justify-between"
-            >
-              {/* Glow Accent */}
-              <div
-                className={`absolute -top-10 -right-10 w-28 h-28 bg-gradient-to-br ${item.glowColor} opacity-15 rounded-full blur-xl group-hover:opacity-30 transition-opacity`}
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {achievementEntries.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+              >
+                <SpotlightCard className="p-6 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="p-2.5 rounded-xl bg-[#080D18]/85 border border-[#60A5FA]/20">
+                        {getCategoryIcon(item.category)}
+                      </div>
+                      <span className="px-3 py-1 rounded-full text-[11px] font-mono-code bg-[#2563EB]/15 border border-[#2563EB]/35 text-[#60A5FA]">
+                        {item.category}
+                      </span>
+                    </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                    {iconMap[item.iconName]}
+                    <h3 className="font-display text-lg font-bold text-[#F8FAFC] leading-snug">
+                      {item.title}
+                    </h3>
+                    {item.organization && (
+                      <p className="mt-1 text-xs font-mono-code text-[#06B6D4]">
+                        {item.organization}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-sm text-[#A6B4C8] leading-relaxed">{item.summary}</p>
                   </div>
-                  <span className="text-[10px] font-mono text-cyan-400 tracking-wider uppercase bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-400/20">
-                    VERIFIED
-                  </span>
-                </div>
 
-                {/* Counter Metric */}
-                <div className="text-3xl sm:text-4xl font-extrabold font-display text-white group-hover:text-cyan-300 transition-colors">
-                  {item.numericValue !== undefined ? (
-                    <Counter target={item.numericValue} suffix={item.suffix} />
-                  ) : (
-                    <span>{item.value}</span>
-                  )}
-                </div>
+                  <div className="mt-5 pt-3.5 border-t border-[#60A5FA]/15 flex items-center gap-2 text-xs font-mono-code text-[#A6B4C8]">
+                    <Calendar className="w-3.5 h-3.5 text-[#60A5FA]" />
+                    <span>{item.dateOrPeriod}</span>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
-                <h3 className="text-sm font-bold text-white mt-2 font-display">
-                  {item.title}
-                </h3>
+        {/* Professional Highlights — Verified Metrics Only */}
+        <div className="rounded-3xl studio-glass-strong border border-[#60A5FA]/25 p-6 sm:p-10">
+          <SectionHeading
+            eyebrow="Verified Highlights"
+            title="THE JOURNEY"
+            highlight="SO FAR"
+            subtitle="Verified academic percentages and documented recognition entries."
+            centered
+          />
 
-                <p className="text-xs text-[#A1A1B5] mt-1 leading-relaxed">
-                  {item.description}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {journeyHighlights.map((metric, idx) => (
+              <motion.div
+                key={metric.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="rounded-2xl bg-[#080D18]/80 border border-[#60A5FA]/20 p-6 text-center"
+              >
+                <p className="font-display text-4xl sm:text-5xl font-bold text-gradient-dotnet">
+                  <AnimatedMetricValue value={metric.value} suffix={metric.suffix} />
                 </p>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-white/5 text-[11px] text-purple-300/90 leading-normal">
-                {item.impact}
-              </div>
-            </motion.div>
-          ))}
+                <h3 className="mt-3 text-sm font-semibold text-[#F8FAFC]">{metric.label}</h3>
+                <p className="mt-1.5 text-xs text-[#A6B4C8] leading-relaxed">{metric.context}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};

@@ -1,45 +1,31 @@
-import type { PersonalInfo } from '../types'
+import type { PersonalInfo } from '../types';
 
 export const personalInfo: PersonalInfo = {
-  name: 'Bhuvaneswaran S',
-  preferredName: 'Bhuvanesh',
-  title: 'Software Developer | AI Engineer | GenAI Developer',
-  heroHeadline: 'Engineering Intelligence.',
-  heroHeadlineHighlight: 'Building the Future.',
+  name: 'S. Lalitha',
+  brandMark: 'LALITHA.',
+  title: 'C# Developer | .NET Software Engineer',
+  heroLabel: 'C# DEVELOPER · .NET SOFTWARE ENGINEER',
+  headlineTop: 'Engineering Reliable Software.',
+  headlineBottom: 'Building Meaningful Solutions.',
   heroDescription:
-    'I build intelligent applications, AI-powered products, scalable backend systems, and modern digital experiences that solve real-world problems.',
-  roles: ['Software Developer', 'AI Engineer', 'GenAI Developer', 'Full Stack Engineer'],
-  status: 'AVAILABLE FOR NEW OPPORTUNITIES',
-  aboutIntro: [
-    "I'm a Software Developer with hands-on experience building and deploying production applications across mobile, web, and backend technologies.",
-    'My development journey started with application engineering, where I worked on Flutter-based products, performance optimization, and real-world business applications.',
-    'Over time, my interests expanded toward Python, Generative AI, Large Language Models, Retrieval-Augmented Generation, and intelligent automation.',
-    'I enjoy transforming complex ideas into practical software products, exploring emerging technologies, and continuously improving how applications are designed and engineered.',
+    "I'm Lalitha, a software developer focused on building reliable applications and practical digital solutions. I enjoy working across application development, programming, and database-driven systems.",
+  aboutHeading: 'THE DEVELOPER BEHIND THE CODE',
+  aboutParagraphs: [
+    "I'm S. Lalitha, a Computer Science graduate and C#/.NET developer with an interest in software engineering and application development.",
+    'My academic and development journey has given me exposure to programming, web technologies, databases, software development, and application design.',
+    'I have explored multiple technologies through academic projects, technical training, and professional development work.',
+    'I enjoy solving programming challenges, developing useful applications, and continuously improving my technical capabilities.'
   ],
-  careerInterests: [
-    'AI Engineer',
-    'Generative AI Engineer',
-    'Python Developer',
+  heroTags: ['C# Developer', '.NET Development', 'Software Engineering'],
+  positioningTags: [
+    'C# & .NET Developer',
     'Software Engineer',
-    'Full Stack Developer',
+    'Application Developer',
+    'Full Stack Development Enthusiast',
+    'Database & Backend Developer'
   ],
-  stats: [
-    {
-      label: 'Flutter Mobile Apps',
-      value: '13+',
-      subtext: 'Built with reactive architectures & cross-platform UX',
-      highlight: true,
-    },
-    {
-      label: 'Flutter Websites',
-      value: '3',
-      subtext: 'Responsive web applications built with Dart & Flutter Web',
-    },
-    {
-      label: 'Navigation Latency',
-      value: '98ms',
-      subtext: 'Superbill optimization achieved from ~1.7s (over 94% reduction)',
-      highlight: true,
-    },
-  ],
-}
+  // Supply a verified portrait path such as '/images/profile.jpg' when available
+  profileImageUrl: null,
+  resumePath: '/resume.pdf',
+  footerTagline: 'Building reliable software, one solution at a time.'
+};

@@ -1,57 +1,40 @@
-export interface SocialLinkItem {
-  id: string
-  name: string
-  url: string
-  username?: string
-  iconName: string
-  highlight?: boolean
-}
+import type { ContactConfig, SocialLinkConfig } from '../types';
 
-export interface SocialLinksConfig {
-  github: string
-  linkedin: string
-  email: string
-  phone: string
-  resumeUrl: string
-}
-
-export const socialLinks: SocialLinksConfig = {
-  github: 'https://github.com/Bhuvo',
-  linkedin: 'https://www.linkedin.com/in/bhuvaneswaran-s-69195b420/',
-  email: 'bhuvaneswarand15@gmail.com',
-  phone: '+91 70923 39477',
-  resumeUrl: '/bhuvanesh_resume.pdf',
-}
-
-export const socialLinksList: SocialLinkItem[] = [
+/**
+ * Centralized external links configuration.
+ * Keep unverified URLs as `null` until actual profile URLs and email are confirmed.
+ */
+export const socialLinks: SocialLinkConfig[] = [
   {
     id: 'github',
-    name: 'GitHub',
-    url: socialLinks.github,
-    username: 'Bhuvo',
-    iconName: 'Github',
-    highlight: true,
+    label: 'GitHub',
+    url: null,
+    displayValue: null,
+    placeholderHint: 'Configure your verified GitHub URL in src/data/social.ts'
   },
   {
     id: 'linkedin',
-    name: 'LinkedIn',
-    url: socialLinks.linkedin,
-    username: 'bhuvaneswaran-s-69195b420',
-    iconName: 'Linkedin',
-    highlight: true,
+    label: 'LinkedIn',
+    url: null,
+    displayValue: null,
+    placeholderHint: 'Configure your verified LinkedIn URL in src/data/social.ts'
   },
   {
     id: 'email',
-    name: 'Email',
-    url: `mailto:${socialLinks.email}`,
-    username: socialLinks.email,
-    iconName: 'Mail',
-  },
-  {
-    id: 'phone',
-    name: 'Phone',
-    url: `tel:${socialLinks.phone}`,
-    username: socialLinks.phone,
-    iconName: 'Phone',
-  },
-]
+    label: 'Email',
+    url: null,
+    displayValue: null,
+    placeholderHint: 'Configure your verified professional email in src/data/social.ts'
+  }
+];
+
+export const contactConfig: ContactConfig = {
+  heading: "LET'S BUILD SOMETHING MEANINGFUL.",
+  description:
+    "Interested in software development, application engineering, or building practical digital solutions? Let's connect.",
+  // Configure verified professional email and optional form endpoint (e.g., Formspree / custom API)
+  recipientEmail: null,
+  formEndpoint: null,
+  configurationNotice:
+    'Direct email delivery endpoint is not configured yet. Configure recipientEmail or formEndpoint in src/data/social.ts before deployment.'
+};

@@ -1,8 +1,7 @@
-import React from "react";
-import { Sparkles } from "lucide-react";
+import React from 'react';
+import { Terminal } from 'lucide-react';
 
 export interface SectionHeadingProps {
-  badge?: string;
   eyebrow?: string;
   title: string;
   highlight?: string;
@@ -11,44 +10,44 @@ export interface SectionHeadingProps {
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  badge,
   eyebrow,
   title,
   highlight,
   subtitle,
-  centered = true
+  centered = false
 }) => {
-  const displayEyebrow = badge || eyebrow;
-
   return (
-    <div className={`mb-12 md:mb-16 ${centered ? "text-center max-w-3xl mx-auto" : "max-w-3xl"}`}>
-      {displayEyebrow && (
+    <div className={`mb-12 md:mb-14 ${centered ? 'text-center max-w-3xl mx-auto' : 'max-w-3xl'}`}>
+      {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-3.5 border border-violet-500/30 bg-violet-500/10 text-cyan-300 shadow-[0_0_15px_rgba(139,92,246,0.2)] ${
-            centered ? "mx-auto" : ""
+          className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-code font-semibold tracking-wider uppercase mb-4 border border-[#2563EB]/35 bg-[#2563EB]/10 text-[#60A5FA] ${
+            centered ? 'mx-auto' : ''
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-          <span>{displayEyebrow}</span>
+          <Terminal className="w-3.5 h-3.5 text-[#06B6D4]" />
+          <span>{eyebrow}</span>
         </div>
       )}
-      <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">
-        <span className="text-gradient">{title}</span>
+
+      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] leading-tight">
+        <span>{title}</span>
         {highlight && (
           <>
-            {" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
-              {highlight}
-            </span>
+            {' '}
+            <span className="text-gradient-dotnet">{highlight}</span>
           </>
         )}
       </h2>
+
       {subtitle && (
-        <p className="mt-4 text-base md:text-lg text-[#A1A1B5] leading-relaxed">
-          {subtitle}
-        </p>
+        <p className="mt-4 text-base md:text-lg text-[#A6B4C8] leading-relaxed">{subtitle}</p>
       )}
-      <div className={`mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-400 ${centered ? "mx-auto" : ""}`} />
+
+      <div
+        className={`mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#06B6D4] ${
+          centered ? 'mx-auto' : ''
+        }`}
+      />
     </div>
   );
 };

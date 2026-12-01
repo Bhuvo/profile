@@ -1,221 +1,170 @@
-import type { ProjectItem } from '../types'
+import type { AcademicProject, PortfolioProject, ProfessionalProject } from '../types';
 
-export const projects: ProjectItem[] = [
+/**
+ * Professional C# / .NET project entries.
+ * Add verified details and set `isConfigured: true` to promote them to the primary showcase.
+ * Incomplete entries remain hidden from public display until verified details are provided.
+ */
+export const professionalProjects: ProfessionalProject[] = [
   {
-    id: 'jobify',
-    title: 'Jobify',
-    subtitle: 'Intelligent Career & Recruitment Ecosystem',
-    category: 'AI-Powered Recruitment Platform',
+    id: 'prof-dotnet-template',
+    slug: 'professional-dotnet-solution',
+    code: 'PRO-01',
+    title: '',
+    companyOrClient: null,
+    category: 'C# / .NET Software Engineering',
+    businessProblem: '',
+    technicalSolution: '',
+    technologies: ['C#', '.NET'],
+    architecture: [],
+    responsibilities: [],
+    keyFeatures: [],
+    achievements: [],
+    screenshots: [],
+    githubUrl: null,
+    liveDemoUrl: null,
+    isConfigured: false,
+    kind: 'professional'
+  }
+];
+
+export const academicProjects: AcademicProject[] = [
+  {
+    id: 'project-airline-reservation',
+    slug: 'online-airline-ticket-reservation',
+    code: 'PROJECT 01',
+    title: 'Online Airline Ticket Reservation',
+    category: 'Web Application Development',
     description:
-      'An AI-powered recruitment platform designed to simplify job discovery, resume analysis, and candidate-job matching.',
+      'An online airline ticket reservation application developed as a mini project to demonstrate web development and database integration concepts.',
     problemStatement:
-      'Job seekers struggle with opaque ATS filtering algorithms, misaligned resumes, and disjointed application processes, while recruiters face high noise-to-signal ratios.',
+      'Demonstrate how web interfaces and relational databases work together to capture passenger bookings, organize flight reservation details, and maintain structured records reliably.',
     solution:
-      'Built an end-to-end AI platform combining automated multi-section resume parsing, deep semantic ATS compatibility scoring, and real-time gap analysis using OpenAI embeddings and FastAPI.',
-    features: [
-      'AI-powered resume analysis and semantic scoring',
-      'Job description matching and keyword alignment',
-      'Interactive resume builder with 13 comprehensive sections',
-      'ATS compatibility analysis and scoring',
-      'Candidate-to-job recommendation matching',
-      'AI-generated skill gap insights and improvement tips',
-      'External job discovery integration',
+      'Designed and implemented a browser-based reservation workflow connecting HTML, CSS, and JavaScript frontend views with PHP server-side processing and a MySQL relational database.',
+    technologies: ['HTML', 'CSS', 'PHP', 'MySQL', 'JavaScript'],
+    keyFeatures: [
+      'Structured web interface for browsing flight reservation options and booking details',
+      'Client-side form handling and validation powered by JavaScript',
+      'Server-side request processing implemented in PHP',
+      'Relational MySQL database storage for reservation and passenger records'
     ],
-    technologies: ['Flutter', 'Python', 'FastAPI', 'Firebase', 'OpenAI API', 'Next.js'],
-    architecture: {
-      flow: [
-        'Client (Flutter / Next.js)',
-        'FastAPI Gateway',
-        'OpenAI Prompt & Embedding Engine',
-        'Firebase & Job Ingestion Pipeline',
-      ],
-      summary:
-        'Frontend → FastAPI Backend → AI Processing Engine (Embeddings & Prompt Engineering) → Firebase Database & External Job Aggregators.',
-    },
-    featured: true,
-    badgeColor: 'from-purple-500 to-indigo-600',
-    githubUrl: 'https://github.com/Bhuvo',
-    liveDemoUrl: 'https://jobify-kappa-pearl.vercel.app/',
-    demoCredentials: {
-      email: 'bhu@gmail.com',
-      password: 'pass 123456',
-      note: 'Demo Account for interactive reviewer evaluation',
-    },
+    architectureNotes: [
+      'Presentation layer built with semantic HTML, CSS styling, and JavaScript form interaction',
+      'Server-side PHP layer handling form submissions and query orchestration',
+      'MySQL relational database persisting structured ticket reservation records'
+    ],
+    workflowSteps: [
+      {
+        id: 'airline-step-1',
+        label: 'Web Interface',
+        detail: 'HTML, CSS & JavaScript booking form'
+      },
+      {
+        id: 'airline-step-2',
+        label: 'Request Handling',
+        detail: 'PHP server-side validation & processing'
+      },
+      {
+        id: 'airline-step-3',
+        label: 'Database Query',
+        detail: 'MySQL relational read / write operations'
+      },
+      {
+        id: 'airline-step-4',
+        label: 'Reservation Record',
+        detail: 'Confirmed booking entry stored in MySQL'
+      }
+    ],
+    screenshots: [],
+    githubUrl: null,
+    liveDemoUrl: null,
+    kind: 'academic'
   },
   {
-    id: 'auto-code-reviewer',
-    title: 'Auto Code Reviewer',
-    subtitle: 'Automated Pull Request & Code Quality Analysis',
-    category: 'AI Developer Productivity',
+    id: 'project-message-acknowledgement',
+    slug: 'message-acknowledgement',
+    code: 'PROJECT 02',
+    title: 'Message Acknowledgement',
+    category: 'Web Application / Final Year Project',
     description:
-      'An LLM-powered code review platform designed to analyze code changes and identify potential improvements automatically.',
+      'A web application developed to facilitate message acknowledgement and feedback between students and teachers.',
     problemStatement:
-      'Engineering teams spend substantial senior developer hours on repetitive syntax checks, code styling, and catching regression bugs in pull requests.',
+      'Campus communication between students and teachers often lacks structured visibility into whether important messages were read, responded to within time limits, or followed up with feedback.',
     solution:
-      'Created an autonomous code analysis pipeline connected directly to GitHub webhooks that decomposes diffs, queries LLM reasoning models, and posts actionable contextual inline PR reviews.',
-    features: [
-      'Automated code review on GitHub pull requests',
-      'Seamless GitHub API webhook integration',
-      'Context-aware AI-generated review comments',
-      'Functional bug and logical issue identification',
-      'Architectural and design pattern analysis',
-      'Code quality, readability, and security feedback',
-      'Actionable performance optimization recommendations',
+      'Built a full-stack React.js, Node.js, and MongoDB application that tracks message submissions, timed reply selections, response percentages, repeated message status, two-way teacher feedback, and email notifications.',
+    technologies: ['React.js', 'Node.js', 'MongoDB', 'Visual Studio Code'],
+    keyFeatures: [
+      'Students can submit messages with an option to reply.',
+      'Senders can respond by selecting a reply option within a specified time.',
+      'Response percentages and results can be viewed through sender messages.',
+      'Repeated messages are displayed with clear status visibility.',
+      'Teachers can submit feedback.',
+      'Teachers can respond to feedback.',
+      'Email notifications support the feedback process.'
     ],
-    technologies: ['Python', 'FastAPI', 'GitHub API', 'OpenAI API', 'React'],
-    architecture: {
-      flow: [
-        'GitHub Webhook Event',
-        'FastAPI Worker',
-        'Diff Parser & AST Analyzer',
-        'LLM Review Evaluator',
-        'GitHub PR Comments API',
-      ],
-      summary:
-        'GitHub Event Trigger → FastAPI Server → AST Diff Parser → OpenAI Evaluator → Inline PR Reviews & Dashboard Insights.',
-    },
-    featured: true,
-    badgeColor: 'from-cyan-400 to-blue-600',
-    githubUrl: 'https://github.com/Bhuvo',
-  },
-  {
-    id: 'iptrace',
-    title: 'IPTrace',
-    subtitle: 'Advanced IP Geolocation & Visitor Analytics',
-    category: 'IP Geolocation | Python Backend Engineering | Analytics Platform',
-    tagline: 'Turning Network Signals Into Geographic Intelligence.',
-    description:
-      'IPTrace is a full-stack IP geolocation and visitor analytics platform built using Python and Flask. It enables administrators to generate unique tracking links, collect visitor IP metadata with appropriate disclosure, resolve approximate geographical information through multiple geolocation providers, and visualize visitor analytics through an interactive dashboard.',
-    cardDescription:
-      'An intelligent geolocation and analytics platform built to transform network-level visitor signals into approximate geographic insights.',
-    problemStatement:
-      'Understanding visitor traffic patterns, geographic distribution, and network origins often requires complex or intrusive tracking systems, while simple analytics lack multi-provider validation and geographic precision.',
-    solution:
-      'Engineered a lightweight, privacy-conscious full-stack platform using Python and Flask that generates unique tracking links, resolves visitor IP addresses across multiple geolocation providers in parallel, applies confidence scoring with automated city-centre centroid detection, and renders real-time interactive geospatial maps and device telemetry without accessing device GPS.',
-    features: [
-      'Unique tracking link generation with custom routing',
-      'Public IP address capture upon authorized link visits',
-      'Multi-provider geolocation resolution engine',
-      'Geographical confidence scoring (HIGH, MEDIUM, LOW, UNKNOWN)',
-      'Automated city-centre centroid detection',
-      'Interactive visitor analytics dashboard with real-time charts',
-      'Interactive global maps with Leaflet.js and OpenStreetMap',
-      'Browser, device, and operating-system analytics',
-      'Visitor search, filtering, and query engine',
-      'CSV export for offline data analysis',
-      'Provider diagnostics and real-time comparison',
-      'Data retention management and automated cleanup',
+    architectureNotes: [
+      'React.js component UI for student messaging, sender analytics, and teacher feedback views',
+      'Node.js backend service managing timed reply rules, response percentages, and email notifications',
+      'MongoDB document collections storing messages, acknowledgement statuses, and feedback threads'
     ],
-    technologies: [
-      'Python',
-      'Flask',
-      'Flask-SQLAlchemy',
-      'SQLite',
-      'REST APIs',
-      'Chart.js',
-      'Leaflet.js',
-      'Bootstrap 5',
-      'Flask-WTF',
-      'Flask-Limiter',
-      'Pytest',
-      'Vercel',
+    workflowSteps: [
+      {
+        id: 'msg-step-1',
+        label: 'Student / Sender',
+        detail: 'Initiates communication with reply option'
+      },
+      {
+        id: 'msg-step-2',
+        label: 'Message Submission',
+        detail: 'Persisted in MongoDB via Node.js'
+      },
+      {
+        id: 'msg-step-3',
+        label: 'Recipient Response',
+        detail: 'Reply option selected within time window'
+      },
+      {
+        id: 'msg-step-4',
+        label: 'Acknowledgement Tracking',
+        detail: 'Response percentages & repeated status visibility'
+      },
+      {
+        id: 'msg-step-5',
+        label: 'Feedback',
+        detail: 'Teachers submit and respond to feedback'
+      },
+      {
+        id: 'msg-step-6',
+        label: 'Email Notification',
+        detail: 'Automated notification supporting feedback flow'
+      }
     ],
-    engineeringHighlights: [
-      'Parallel geolocation provider querying for minimal latency',
-      'Multiple geolocation provider comparison and validation',
-      'Automated city-centre centroid detection algorithm',
-      'Confidence classification: HIGH, MEDIUM, LOW, UNKNOWN',
-      'Real-time visitor analytics and interactive Leaflet map visualization',
-      'Secure admin session handling with Scrypt password hashing',
-      'Rate limiting (Flask-Limiter) and CSRF protection (Flask-WTF)',
-      '40 automated tests documented in the repository (Pytest)',
-    ],
-    disclaimer:
-      "IP-based geolocation provides approximate geographical information and does not reveal a visitor's exact physical location. IPTrace does not access device GPS or cellular tower location. The platform is designed for educational analytics, authorized research, and transparent visitor intelligence.",
-    architecture: {
-      flow: [
-        'Visitor',
-        'Unique Tracking Link',
-        'Tracking Endpoint',
-        'Client IP Resolution',
-        'Multi-Provider Geolocation Engine',
-        'Confidence & Centroid Detection',
-        'SQLite Database',
-        'Analytics Processing',
-        'Admin Dashboard & Interactive Map',
-      ],
-      summary:
-        'Visitor → Unique Tracking Link → Tracking Endpoint → Client IP Resolution → Multi-Provider Geolocation Engine → Confidence & Centroid Detection → SQLite Database → Analytics Processing → Admin Dashboard & Interactive Map.',
-    },
-    githubUrl: 'https://github.com/Bhuvo/location-fetch',
-    liveDemoUrl: 'https://location-fetch-3fcp.vercel.app/',
-    featured: true,
-    badgeColor: 'from-cyan-400 via-blue-500 to-indigo-600',
-  },
-  {
-    id: 'foode',
-    title: 'Foode',
-    subtitle: 'Comprehensive Operations & Customer Dining Engine',
-    category: 'Restaurant & Food Delivery Platform',
-    description:
-      'A food and restaurant management platform involving restaurant operations, delivery workflows, and customer-facing experiences.',
-    problemStatement:
-      'Hospitality venues frequently wrestle with disconnected systems for table reservations, takeaway orders, multi-zone floor layouts, and delivery logistics.',
-    solution:
-      'Designed a unified full-stack architecture coordinating real-time dining workflows, multi-zone space management (tables, halls, rooms, terraces), and synchronous billing analytics.',
-    features: [
-      'Centralized multi-venue restaurant management',
-      'Customer ordering and delivery workflows',
-      'Live order state management and status updates',
-      'Dine-out preorder scheduling',
-      'Takeaway workflow management',
-      'Table, hall, room, and terrace space management',
-      'Integrated billing and operational analytics',
-    ],
-    technologies: ['Flutter', 'Django', 'Django REST Framework', 'PostgreSQL'],
-    architecture: {
-      flow: [
-        'Flutter Client (Staff & Customers)',
-        'Django REST Framework APIs',
-        'Order & Floor State Machine',
-        'PostgreSQL Relational Storage',
-      ],
-      summary:
-        'Flutter Mobile App → Django REST Framework Backend → Relational Transaction Engine → PostgreSQL Data Store.',
-    },
-    featured: true,
-    badgeColor: 'from-emerald-400 to-teal-600',
-    githubUrl: 'https://github.com/Bhuvo',
-  },
-  {
-    id: 'superbill-optimization',
-    title: 'Superbill Performance Optimization',
-    subtitle: 'Medical & Billing Menu Latency Reduction',
-    category: 'Performance Engineering',
-    description:
-      'Optimized Superbill template menu navigation to significantly improve the user experience.',
-    problemStatement:
-      'Superbill template menu navigation exhibited noticeable ~1000ms latency, creating friction for users executing repetitive high-frequency billing operations.',
-    solution:
-      'Identified navigation bottlenecks, eliminated redundant data serialization, implemented efficient memoization, and streamlined template rendering to achieve 98ms instantaneous response.',
-    features: [
-      'Template menu navigation performance overhaul',
-      'Reduced latency from ~1000ms (1.7s peak) down to 98ms',
-      'Over 90% latency reduction for high-frequency clinical workflows',
-      'Eliminated UI thread stalls and unnecessary widget re-renders',
-      'Smooth zero-lag navigation across extensive medical template hierarchies',
-    ],
-    achievement:
-      'Navigation time improved from approximately 1 second (1.7s peak) to 98 milliseconds.',
-    comparison: {
-      metric: 'Navigation Latency',
-      before: '~1,000ms (1.7s peak)',
-      after: '98ms',
-      unit: 'Latency (lower is better)',
-      improvementText: '90%+ reduction in menu navigation delay',
-    },
-    technologies: ['Flutter', 'Dart', 'Memory Profiling', 'Performance Engineering'],
-    featured: false,
-    badgeColor: 'from-violet-500 to-pink-500',
-  },
-]
+    screenshots: [],
+    githubUrl: null,
+    liveDemoUrl: null,
+    kind: 'academic'
+  }
+];
+
+export function isProfessionalProjectComplete(project: ProfessionalProject): boolean {
+  return (
+    project.isConfigured &&
+    project.title.trim().length > 0 &&
+    project.businessProblem.trim().length > 0 &&
+    project.technicalSolution.trim().length > 0 &&
+    project.technologies.length > 0 &&
+    project.keyFeatures.length > 0
+  );
+}
+
+export function getConfirmedProfessionalProjects(): ProfessionalProject[] {
+  return professionalProjects.filter(isProfessionalProjectComplete);
+}
+
+export function getAllVisibleProjects(): PortfolioProject[] {
+  return [...getConfirmedProfessionalProjects(), ...academicProjects];
+}
+
+export function getProjectBySlug(slug: string): PortfolioProject | undefined {
+  return getAllVisibleProjects().find((project) => project.slug === slug);
+}

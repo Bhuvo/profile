@@ -1,90 +1,106 @@
-import { useState } from 'react'
-import { CustomCursor } from './components/UI/CustomCursor'
-import { ParticlesBackground } from './components/UI/ParticlesBackground'
-import { ScrollToTop } from './components/UI/ScrollToTop'
-import { ScrollProgressBar } from './components/UI/ScrollProgressBar'
-import { Navbar } from './components/Navbar/Navbar'
-import { Hero } from './components/Hero/Hero'
-import { About } from './components/About/About'
-import { Experience } from './components/Experience/Experience'
-import { Skills } from './components/Skills/Skills'
-import { Projects } from './components/Projects/Projects'
-import { Achievements } from './components/Achievements/Achievements'
-import { Education } from './components/Education/Education'
-import { CurrentFocus } from './components/CurrentFocus/CurrentFocus'
-import { GitHubShowcase } from './components/GitHub/GitHubShowcase'
-import { Contact } from './components/Contact/Contact'
-import { Footer } from './components/Footer/Footer'
-import { FloatingChatButton } from './components/AIChat/FloatingChatButton'
-import { AIChatModal } from './components/AIChat/AIChatModal'
+import { useCallback, useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Footer } from './components/Footer/Footer';
+import { Navbar } from './components/Navbar/Navbar';
+import { CustomCursor } from './components/UI/CustomCursor';
+import { ParticlesBackground } from './components/UI/ParticlesBackground';
+import { ScrollProgressBar } from './components/UI/ScrollProgressBar';
+import { ScrollToTop } from './components/UI/ScrollToTop';
+import { Toast } from './components/UI/Toast';
+import { useResumeDownload } from './hooks/useResumeDownload';
+import { Home } from './pages/Home/Home';
+import { ProjectDetails } from './pages/ProjectDetails/ProjectDetails';
+import type { SocialLinkConfig } from './types';
 
 export function App() {
-  const [isAIChatOpen, setIsAIChatOpen] = useState(false)
+  const { status: resumeStatus, message: resumeMessage, handleDownloadResume } =
+    useResumeDownload();
+
+  const [toastState, setToastState] = useState<{
+    open: boolean;
+    message: string;
+    variant: 'info' | 'success' | 'warning';
+  }>({
+    open: false,
+    message: '',
+    variant: 'info'
+  });
+
+  const showToast = useCallback(
+    (message: string, variant: 'info' | 'success' | 'warning' = 'info') => {
+      setToastState({ open: true, message, variant });
+    },
+    []
+  );
+
+  const handleResumeClick = useCallback(async () => {
+    const result = await handleDownloadResume();
+    if (!result.available) {
+      showToast(
+        result.reason ??
+          'Resume PDF not found at /resume.pdf. Place the verified PDF in public/resume.pdf.',
+        'warning'
+      );
+    } else {
+      showToast('Downloading S. Lalitha resume PDF...', 'success');
+    }
+  }, [handleDownloadResume, showToast]);
+
+  const handleUnconfiguredSocial = useCallback(
+    (item: SocialLinkConfig) => {
+      showToast(item.placeholderHint, 'info');
+    },
+    [showToast]
+  );
 
   return (
-    <div className="relative min-h-screen bg-[#080812] text-white selection:bg-purple-500/30 selection:text-cyan-300">
-      {/* Scroll Reading Progress Bar */}
+    <div className="relative min-h-screen bg-[#080D18] text-[#F8FAFC]">
       <ScrollProgressBar />
-
-      {/* Interactive Custom Desktop Cursor */}
       <CustomCursor />
-
-      {/* Cyber Ambient Background Grid & Floating Particles */}
       <ParticlesBackground />
 
-      {/* Sticky Futuristic Navigation */}
-      <Navbar />
+      <Navbar
+        onDownloadResume={handleResumeClick}
+        onUnconfiguredSocial={handleUnconfiguredSocial}
+      />
 
-      {/* Main Content Flow */}
-      <main className="relative z-10 flex flex-col">
-        {/* Section 2: Hero Section */}
-        <Hero />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              resumeStatus={resumeStatus}
+              resumeMessage={resumeMessage}
+              onDownloadResume={handleResumeClick}
+              onUnconfiguredSocial={handleUnconfiguredSocial}
+            />
+          }
+        />
+        <Route path="/projects/:slug" element={<ProjectDetails />} />
+        <Route
+          path="*"
+          element={
+            <Home
+              resumeStatus={resumeStatus}
+              resumeMessage={resumeMessage}
+              onDownloadResume={handleResumeClick}
+              onUnconfiguredSocial={handleUnconfiguredSocial}
+            />
+          }
+        />
+      </Routes>
 
-        {/* Section 3: About Me */}
-        <About />
-
-        {/* Section 5: Professional Experience Timeline */}
-        <Experience />
-
-        {/* Section 4: Technical Skills Arsenal */}
-        <Skills />
-
-        {/* Section 6: Featured Projects & Superbill Optimization */}
-        <Projects />
-
-        {/* Section 7: Engineering Highlights (Metrics & Impact) */}
-        <Achievements />
-
-        {/* Section 8: Education Foundation */}
-        <Education />
-
-        {/* Section 9: Current Focus (Exploration & Research) */}
-        <CurrentFocus />
-
-        {/* Section 10: GitHub Showcase */}
-        <GitHubShowcase />
-
-        {/* Section 11: Contact & Collaboration Form */}
-        <Contact />
-      </main>
-
-      {/* Section 12: Footer */}
-      <Footer />
-
-      {/* Navigation Utilities */}
+      <Footer onUnconfiguredSocial={handleUnconfiguredSocial} />
       <ScrollToTop />
 
-      {/* Bonus Feature: Bhuvaney AI Assistant */}
-      <FloatingChatButton
-        isOpen={isAIChatOpen}
-        onClick={() => setIsAIChatOpen((prev) => !prev)}
-      />
-      <AIChatModal
-        isOpen={isAIChatOpen}
-        onClose={() => setIsAIChatOpen(false)}
+      <Toast
+        isOpen={toastState.open}
+        message={toastState.message}
+        variant={toastState.variant}
+        onClose={() => setToastState((prev) => ({ ...prev, open: false }))}
       />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
