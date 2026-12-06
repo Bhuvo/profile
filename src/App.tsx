@@ -1,90 +1,105 @@
-import { useState } from 'react'
-import { CustomCursor } from './components/UI/CustomCursor'
-import { ParticlesBackground } from './components/UI/ParticlesBackground'
-import { ScrollToTop } from './components/UI/ScrollToTop'
-import { ScrollProgressBar } from './components/UI/ScrollProgressBar'
-import { Navbar } from './components/Navbar/Navbar'
-import { Hero } from './components/Hero/Hero'
-import { About } from './components/About/About'
-import { Experience } from './components/Experience/Experience'
-import { Skills } from './components/Skills/Skills'
-import { Projects } from './components/Projects/Projects'
-import { Achievements } from './components/Achievements/Achievements'
-import { Education } from './components/Education/Education'
-import { CurrentFocus } from './components/CurrentFocus/CurrentFocus'
-import { GitHubShowcase } from './components/GitHub/GitHubShowcase'
-import { Contact } from './components/Contact/Contact'
-import { Footer } from './components/Footer/Footer'
-import { FloatingChatButton } from './components/AIChat/FloatingChatButton'
-import { AIChatModal } from './components/AIChat/AIChatModal'
+import { useCallback, useEffect, useState } from 'react';
+import { Info, X } from 'lucide-react';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import type { PricingPackage } from './data/pricing';
+import { siteConfig } from './data/siteConfig';
+import { BeforeAfter } from './sections/BeforeAfter';
+import { FAQ } from './sections/FAQ';
+import { FinalCTA } from './sections/FinalCTA';
+import { Hero } from './sections/Hero';
+import { Instagram } from './sections/Instagram';
+import { PortfolioDemos } from './sections/PortfolioDemos';
+import { Pricing } from './sections/Pricing';
+import { Process } from './sections/Process';
+import { Services } from './sections/Services';
+import { ValueProposition } from './sections/ValueProposition';
+import { WhyChooseUs } from './sections/WhyChooseUs';
 
 export function App() {
-  const [isAIChatOpen, setIsAIChatOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0) {
+        setScrollProgress((window.scrollY / total) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  const handleSelectPackage = useCallback((pkg: PricingPackage) => {
+    setNotice(
+      `Selected ${pkg.name} (${pkg.price}). Scroll to the Order Form below or DM ${siteConfig.instagramHandle} on Instagram!`
+    );
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#080812] text-white selection:bg-purple-500/30 selection:text-cyan-300">
-      {/* Scroll Reading Progress Bar */}
-      <ScrollProgressBar />
+    <div className="relative min-h-screen bg-[#080810] text-[#F8FAFC]">
+      {/* Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none">
+        <div
+          className="h-full bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] transition-[width] duration-75 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
 
-      {/* Interactive Custom Desktop Cursor */}
-      <CustomCursor />
+      {/* Ambient Grid & Soft Violet/Cyan Lighting */}
+      <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-studio-grid opacity-60" />
+        <div className="absolute -top-52 left-1/2 -translate-x-1/2 w-[860px] h-[440px] rounded-full bg-gradient-to-r from-[#8B5CF6]/15 via-[#06B6D4]/12 to-transparent blur-[140px]" />
+      </div>
 
-      {/* Cyber Ambient Background Grid & Floating Particles */}
-      <ParticlesBackground />
-
-      {/* Sticky Futuristic Navigation */}
       <Navbar />
 
-      {/* Main Content Flow */}
-      <main className="relative z-10 flex flex-col">
-        {/* Section 2: Hero Section */}
+      <main className="relative z-10">
         <Hero />
-
-        {/* Section 3: About Me */}
-        <About />
-
-        {/* Section 5: Professional Experience Timeline */}
-        <Experience />
-
-        {/* Section 4: Technical Skills Arsenal */}
-        <Skills />
-
-        {/* Section 6: Featured Projects & Superbill Optimization */}
-        <Projects />
-
-        {/* Section 7: Engineering Highlights (Metrics & Impact) */}
-        <Achievements />
-
-        {/* Section 8: Education Foundation */}
-        <Education />
-
-        {/* Section 9: Current Focus (Exploration & Research) */}
-        <CurrentFocus />
-
-        {/* Section 10: GitHub Showcase */}
-        <GitHubShowcase />
-
-        {/* Section 11: Contact & Collaboration Form */}
-        <Contact />
+        <ValueProposition />
+        <Services />
+        <PortfolioDemos />
+        <Process />
+        <Pricing onSelectPackage={handleSelectPackage} />
+        <WhyChooseUs />
+        <BeforeAfter />
+        <FAQ />
+        <Instagram />
+        <FinalCTA />
       </main>
 
-      {/* Section 12: Footer */}
       <Footer />
 
-      {/* Navigation Utilities */}
-      <ScrollToTop />
-
-      {/* Bonus Feature: Bhuvaney AI Assistant */}
-      <FloatingChatButton
-        isOpen={isAIChatOpen}
-        onClick={() => setIsAIChatOpen((prev) => !prev)}
-      />
-      <AIChatModal
-        isOpen={isAIChatOpen}
-        onClose={() => setIsAIChatOpen(false)}
-      />
+      {/* Toast Notification */}
+      {notice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] flex items-center gap-3 px-4 py-3 rounded-xl bg-[#10101C]/95 border border-[#8B5CF6]/40 text-[#F8FAFC] shadow-[0_14px_40px_rgba(0,0,0,0.8)] backdrop-blur-md"
+        >
+          <Info className="w-4 h-4 text-[#06B6D4] shrink-0" />
+          <span className="text-xs sm:text-sm leading-snug">{notice}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss notification"
+            className="text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

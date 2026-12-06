@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devfolio-studio.vercel.app/sitemap.xml
