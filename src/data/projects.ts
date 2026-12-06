@@ -1,221 +1,441 @@
-import type { ProjectItem } from '../types'
+export type AppFilterCategory =
+  | 'All Apps'
+  | 'Food & Delivery'
+  | 'Healthcare'
+  | 'Social'
+  | 'Fintech'
+  | 'Productivity';
 
-export const projects: ProjectItem[] = [
+export interface MobileScreenPreview {
+  id: string;
+  screenName: string;
+  headerTitle: string;
+  headerSubtitle: string;
+  primaryMetricLabel: string;
+  primaryMetricValue: string;
+  cards: {
+    title: string;
+    subtitle: string;
+    badge: string;
+  }[];
+  ctaLabel: string;
+  screenshotImage?: string;
+}
+
+export interface MobileAppProject {
+  id: string;
+  code: string;
+  title: string;
+  category: Exclude<AppFilterCategory, 'All Apps'>;
+  shortDescription: string;
+  overview: string;
+  features: string[];
+  technologies: string[];
+  iconType: 'food' | 'health' | 'social' | 'fintech' | 'jobs' | 'ai';
+  accentFrom: string;
+  accentTo: string;
+  screens: MobileScreenPreview[];
+  githubUrl: string | null;
+  playStoreUrl: string | null;
+  appStoreUrl: string | null;
+  isDemoShowcase: true;
+}
+
+export const mobileProjects: MobileAppProject[] = [
   {
-    id: 'jobify',
-    title: 'Jobify',
-    subtitle: 'Intelligent Career & Recruitment Ecosystem',
-    category: 'AI-Powered Recruitment Platform',
-    description:
-      'An AI-powered recruitment platform designed to simplify job discovery, resume analysis, and candidate-job matching.',
-    problemStatement:
-      'Job seekers struggle with opaque ATS filtering algorithms, misaligned resumes, and disjointed application processes, while recruiters face high noise-to-signal ratios.',
-    solution:
-      'Built an end-to-end AI platform combining automated multi-section resume parsing, deep semantic ATS compatibility scoring, and real-time gap analysis using OpenAI embeddings and FastAPI.',
+    id: 'food-delivery-app',
+    code: 'APP 01',
+    title: 'Food Delivery Application',
+    category: 'Food & Delivery',
+    shortDescription:
+      'A modern food ordering and delivery experience allowing users to explore restaurants, browse menus, place orders, and track delivery progress.',
+    overview:
+      'Illustrative Flutter showcase demonstrating multi-screen ordering flows, cart state management, and real-time delivery status UI.',
     features: [
-      'AI-powered resume analysis and semantic scoring',
-      'Job description matching and keyword alignment',
-      'Interactive resume builder with 13 comprehensive sections',
-      'ATS compatibility analysis and scoring',
-      'Candidate-to-job recommendation matching',
-      'AI-generated skill gap insights and improvement tips',
-      'External job discovery integration',
+      'Restaurant discovery',
+      'Food categories',
+      'Shopping cart',
+      'Order management',
+      'Delivery tracking'
     ],
-    technologies: ['Flutter', 'Python', 'FastAPI', 'Firebase', 'OpenAI API', 'Next.js'],
-    architecture: {
-      flow: [
-        'Client (Flutter / Next.js)',
-        'FastAPI Gateway',
-        'OpenAI Prompt & Embedding Engine',
-        'Firebase & Job Ingestion Pipeline',
-      ],
-      summary:
-        'Frontend → FastAPI Backend → AI Processing Engine (Embeddings & Prompt Engineering) → Firebase Database & External Job Aggregators.',
-    },
-    featured: true,
-    badgeColor: 'from-purple-500 to-indigo-600',
-    githubUrl: 'https://github.com/Bhuvo',
-    liveDemoUrl: 'https://jobify-kappa-pearl.vercel.app/',
-    demoCredentials: {
-      email: 'bhu@gmail.com',
-      password: 'pass 123456',
-      note: 'Demo Account for interactive reviewer evaluation',
-    },
+    technologies: ['Flutter', 'Dart', 'REST API', 'Firebase'],
+    iconType: 'food',
+    accentFrom: '#8B5CF6',
+    accentTo: '#38BDF8',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'food-discover',
+        screenName: 'Discover',
+        headerTitle: 'Explore Kitchens',
+        headerSubtitle: 'Curated local menus',
+        primaryMetricLabel: 'Nearby Spots',
+        primaryMetricValue: '24 Open',
+        cards: [
+          { title: 'Artisan Bowl Co.', subtitle: '20–25 min · Healthy', badge: '4.8' },
+          { title: 'Spice Route Bistro', subtitle: '25–30 min · South Indian', badge: '4.9' }
+        ],
+        ctaLabel: 'Browse Menu'
+      },
+      {
+        id: 'food-cart',
+        screenName: 'Cart',
+        headerTitle: 'Your Order Bag',
+        headerSubtitle: '2 items ready for checkout',
+        primaryMetricLabel: 'Order Total',
+        primaryMetricValue: '$24.50',
+        cards: [
+          { title: 'Signature Grain Bowl', subtitle: 'Qty 1 · Extra Avocado', badge: '$14.50' },
+          { title: 'Cold Brew Tonic', subtitle: 'Qty 1 · Chilled', badge: '$10.00' }
+        ],
+        ctaLabel: 'Place Order'
+      },
+      {
+        id: 'food-tracking',
+        screenName: 'Track',
+        headerTitle: 'Live Delivery',
+        headerSubtitle: 'Partner en route',
+        primaryMetricLabel: 'Estimated Arrival',
+        primaryMetricValue: '12 mins',
+        cards: [
+          { title: 'Order Prepared', subtitle: 'Packed & sealed at kitchen', badge: 'Done' },
+          { title: 'On the Way', subtitle: '1.4 km from destination', badge: 'Active' }
+        ],
+        ctaLabel: 'Contact Rider'
+      }
+    ]
   },
   {
-    id: 'auto-code-reviewer',
-    title: 'Auto Code Reviewer',
-    subtitle: 'Automated Pull Request & Code Quality Analysis',
-    category: 'AI Developer Productivity',
-    description:
-      'An LLM-powered code review platform designed to analyze code changes and identify potential improvements automatically.',
-    problemStatement:
-      'Engineering teams spend substantial senior developer hours on repetitive syntax checks, code styling, and catching regression bugs in pull requests.',
-    solution:
-      'Created an autonomous code analysis pipeline connected directly to GitHub webhooks that decomposes diffs, queries LLM reasoning models, and posts actionable contextual inline PR reviews.',
+    id: 'healthcare-management-app',
+    code: 'APP 02',
+    title: 'Healthcare Management Application',
+    category: 'Healthcare',
+    shortDescription:
+      'A healthcare application designed to simplify appointment management and provide convenient access to healthcare services.',
+    overview:
+      'Illustrative mobile health showcase focused on clean appointment booking, doctor profiles, patient records, and timely reminders.',
     features: [
-      'Automated code review on GitHub pull requests',
-      'Seamless GitHub API webhook integration',
-      'Context-aware AI-generated review comments',
-      'Functional bug and logical issue identification',
-      'Architectural and design pattern analysis',
-      'Code quality, readability, and security feedback',
-      'Actionable performance optimization recommendations',
+      'Appointment booking',
+      'Patient profiles',
+      'Doctor information',
+      'Notifications',
+      'Appointment history'
     ],
-    technologies: ['Python', 'FastAPI', 'GitHub API', 'OpenAI API', 'React'],
-    architecture: {
-      flow: [
-        'GitHub Webhook Event',
-        'FastAPI Worker',
-        'Diff Parser & AST Analyzer',
-        'LLM Review Evaluator',
-        'GitHub PR Comments API',
-      ],
-      summary:
-        'GitHub Event Trigger → FastAPI Server → AST Diff Parser → OpenAI Evaluator → Inline PR Reviews & Dashboard Insights.',
-    },
-    featured: true,
-    badgeColor: 'from-cyan-400 to-blue-600',
-    githubUrl: 'https://github.com/Bhuvo',
+    technologies: ['Flutter', 'Dart', 'REST API', 'Firebase'],
+    iconType: 'health',
+    accentFrom: '#38BDF8',
+    accentTo: '#8B5CF6',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'health-doctors',
+        screenName: 'Doctors',
+        headerTitle: 'Find Specialists',
+        headerSubtitle: 'Book verified consultations',
+        primaryMetricLabel: 'Available Today',
+        primaryMetricValue: '14 Slots',
+        cards: [
+          { title: 'Dr. Maya Nair', subtitle: 'Cardiology · 10:30 AM', badge: 'Open' },
+          { title: 'Dr. Arun Rao', subtitle: 'General Medicine · 02:15 PM', badge: 'Open' }
+        ],
+        ctaLabel: 'Book Appointment'
+      },
+      {
+        id: 'health-profile',
+        screenName: 'Profile',
+        headerTitle: 'Patient Summary',
+        headerSubtitle: 'Vitals & visit history',
+        primaryMetricLabel: 'Upcoming Visit',
+        primaryMetricValue: 'Tomorrow',
+        cards: [
+          { title: 'Annual Wellness Check', subtitle: 'Confirmed · Clinic B', badge: '10:30' },
+          { title: 'Lab Report Ready', subtitle: 'PDF summary available', badge: 'New' }
+        ],
+        ctaLabel: 'View Records'
+      },
+      {
+        id: 'health-alerts',
+        screenName: 'Alerts',
+        headerTitle: 'Care Reminders',
+        headerSubtitle: 'Push notification timeline',
+        primaryMetricLabel: 'Active Alerts',
+        primaryMetricValue: '03 Today',
+        cards: [
+          { title: 'Pre-Visit Checklist', subtitle: '2 hours before appointment', badge: 'Alert' },
+          { title: 'Follow-Up Scheduled', subtitle: 'Next week · Telehealth', badge: 'Synced' }
+        ],
+        ctaLabel: 'Manage Alerts'
+      }
+    ]
   },
   {
-    id: 'iptrace',
-    title: 'IPTrace',
-    subtitle: 'Advanced IP Geolocation & Visitor Analytics',
-    category: 'IP Geolocation | Python Backend Engineering | Analytics Platform',
-    tagline: 'Turning Network Signals Into Geographic Intelligence.',
-    description:
-      'IPTrace is a full-stack IP geolocation and visitor analytics platform built using Python and Flask. It enables administrators to generate unique tracking links, collect visitor IP metadata with appropriate disclosure, resolve approximate geographical information through multiple geolocation providers, and visualize visitor analytics through an interactive dashboard.',
-    cardDescription:
-      'An intelligent geolocation and analytics platform built to transform network-level visitor signals into approximate geographic insights.',
-    problemStatement:
-      'Understanding visitor traffic patterns, geographic distribution, and network origins often requires complex or intrusive tracking systems, while simple analytics lack multi-provider validation and geographic precision.',
-    solution:
-      'Engineered a lightweight, privacy-conscious full-stack platform using Python and Flask that generates unique tracking links, resolves visitor IP addresses across multiple geolocation providers in parallel, applies confidence scoring with automated city-centre centroid detection, and renders real-time interactive geospatial maps and device telemetry without accessing device GPS.',
+    id: 'social-networking-app',
+    code: 'APP 03',
+    title: 'Social Networking Application',
+    category: 'Social',
+    shortDescription:
+      'A modern social platform focused on connecting users and enabling interactive content sharing.',
+    overview:
+      'Illustrative community mobile app built around Firebase authentication, rich media feeds, creator profiles, and real-time interactions.',
     features: [
-      'Unique tracking link generation with custom routing',
-      'Public IP address capture upon authorized link visits',
-      'Multi-provider geolocation resolution engine',
-      'Geographical confidence scoring (HIGH, MEDIUM, LOW, UNKNOWN)',
-      'Automated city-centre centroid detection',
-      'Interactive visitor analytics dashboard with real-time charts',
-      'Interactive global maps with Leaflet.js and OpenStreetMap',
-      'Browser, device, and operating-system analytics',
-      'Visitor search, filtering, and query engine',
-      'CSV export for offline data analysis',
-      'Provider diagnostics and real-time comparison',
-      'Data retention management and automated cleanup',
+      'User authentication',
+      'User profiles',
+      'Content feeds',
+      'Media sharing',
+      'Real-time interactions'
     ],
-    technologies: [
-      'Python',
-      'Flask',
-      'Flask-SQLAlchemy',
-      'SQLite',
-      'REST APIs',
-      'Chart.js',
-      'Leaflet.js',
-      'Bootstrap 5',
-      'Flask-WTF',
-      'Flask-Limiter',
-      'Pytest',
-      'Vercel',
-    ],
-    engineeringHighlights: [
-      'Parallel geolocation provider querying for minimal latency',
-      'Multiple geolocation provider comparison and validation',
-      'Automated city-centre centroid detection algorithm',
-      'Confidence classification: HIGH, MEDIUM, LOW, UNKNOWN',
-      'Real-time visitor analytics and interactive Leaflet map visualization',
-      'Secure admin session handling with Scrypt password hashing',
-      'Rate limiting (Flask-Limiter) and CSRF protection (Flask-WTF)',
-      '40 automated tests documented in the repository (Pytest)',
-    ],
-    disclaimer:
-      "IP-based geolocation provides approximate geographical information and does not reveal a visitor's exact physical location. IPTrace does not access device GPS or cellular tower location. The platform is designed for educational analytics, authorized research, and transparent visitor intelligence.",
-    architecture: {
-      flow: [
-        'Visitor',
-        'Unique Tracking Link',
-        'Tracking Endpoint',
-        'Client IP Resolution',
-        'Multi-Provider Geolocation Engine',
-        'Confidence & Centroid Detection',
-        'SQLite Database',
-        'Analytics Processing',
-        'Admin Dashboard & Interactive Map',
-      ],
-      summary:
-        'Visitor → Unique Tracking Link → Tracking Endpoint → Client IP Resolution → Multi-Provider Geolocation Engine → Confidence & Centroid Detection → SQLite Database → Analytics Processing → Admin Dashboard & Interactive Map.',
-    },
-    githubUrl: 'https://github.com/Bhuvo/location-fetch',
-    liveDemoUrl: 'https://location-fetch-3fcp.vercel.app/',
-    featured: true,
-    badgeColor: 'from-cyan-400 via-blue-500 to-indigo-600',
+    technologies: ['Flutter', 'Dart', 'Firebase'],
+    iconType: 'social',
+    accentFrom: '#A78BFA',
+    accentTo: '#38BDF8',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'social-feed',
+        screenName: 'Feed',
+        headerTitle: 'Creator Stream',
+        headerSubtitle: 'Real-time community posts',
+        primaryMetricLabel: 'Live Channels',
+        primaryMetricValue: '08 Active',
+        cards: [
+          { title: 'Flutter UI Challenge', subtitle: 'Shared 4m ago · 42 likes', badge: 'Live' },
+          { title: 'Dark Mode Kit v2', subtitle: 'Shared 18m ago · 19 replies', badge: 'Hot' }
+        ],
+        ctaLabel: 'Create Post'
+      },
+      {
+        id: 'social-profile',
+        screenName: 'Profile',
+        headerTitle: 'Creator Space',
+        headerSubtitle: 'Media & saved collections',
+        primaryMetricLabel: 'Shared Shots',
+        primaryMetricValue: '36 Posts',
+        cards: [
+          { title: 'Design Systems', subtitle: '12 visual case studies', badge: 'Public' },
+          { title: 'Mobile Motion', subtitle: '8 micro-interaction clips', badge: 'Pinned' }
+        ],
+        ctaLabel: 'Edit Profile'
+      },
+      {
+        id: 'social-activity',
+        screenName: 'Activity',
+        headerTitle: 'Interactions',
+        headerSubtitle: 'Instant Firebase updates',
+        primaryMetricLabel: 'Unread',
+        primaryMetricValue: '05 Alerts',
+        cards: [
+          { title: 'New Comment Thread', subtitle: 'Discussing hero animations', badge: 'Now' },
+          { title: 'Collection Saved', subtitle: 'Added to Mobile Inspiration', badge: '2m' }
+        ],
+        ctaLabel: 'Open Inbox'
+      }
+    ]
   },
   {
-    id: 'foode',
-    title: 'Foode',
-    subtitle: 'Comprehensive Operations & Customer Dining Engine',
-    category: 'Restaurant & Food Delivery Platform',
-    description:
-      'A food and restaurant management platform involving restaurant operations, delivery workflows, and customer-facing experiences.',
-    problemStatement:
-      'Hospitality venues frequently wrestle with disconnected systems for table reservations, takeaway orders, multi-zone floor layouts, and delivery logistics.',
-    solution:
-      'Designed a unified full-stack architecture coordinating real-time dining workflows, multi-zone space management (tables, halls, rooms, terraces), and synchronous billing analytics.',
+    id: 'finance-expense-tracker',
+    code: 'APP 04',
+    title: 'Finance & Expense Tracker',
+    category: 'Fintech',
+    shortDescription:
+      'A personal finance application designed to help users track transactions, manage expenses, and understand their spending patterns.',
+    overview:
+      'Illustrative fintech mobile showcase combining local SQLite persistence with category analytics, visual charts, and monthly summaries.',
     features: [
-      'Centralized multi-venue restaurant management',
-      'Customer ordering and delivery workflows',
-      'Live order state management and status updates',
-      'Dine-out preorder scheduling',
-      'Takeaway workflow management',
-      'Table, hall, room, and terrace space management',
-      'Integrated billing and operational analytics',
+      'Transaction history',
+      'Expense categories',
+      'Financial summaries',
+      'Charts and analytics',
+      'Monthly reports'
     ],
-    technologies: ['Flutter', 'Django', 'Django REST Framework', 'PostgreSQL'],
-    architecture: {
-      flow: [
-        'Flutter Client (Staff & Customers)',
-        'Django REST Framework APIs',
-        'Order & Floor State Machine',
-        'PostgreSQL Relational Storage',
-      ],
-      summary:
-        'Flutter Mobile App → Django REST Framework Backend → Relational Transaction Engine → PostgreSQL Data Store.',
-    },
-    featured: true,
-    badgeColor: 'from-emerald-400 to-teal-600',
-    githubUrl: 'https://github.com/Bhuvo',
+    technologies: ['Flutter', 'Dart', 'SQLite', 'REST API'],
+    iconType: 'fintech',
+    accentFrom: '#38BDF8',
+    accentTo: '#A78BFA',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'fintech-overview',
+        screenName: 'Summary',
+        headerTitle: 'Monthly Balance',
+        headerSubtitle: 'Offline-first SQLite ledger',
+        primaryMetricLabel: 'Monthly Spend',
+        primaryMetricValue: '$1,420',
+        cards: [
+          { title: 'Housing & Utilities', subtitle: '48% of monthly budget', badge: '$680' },
+          { title: 'Dining & Groceries', subtitle: '24% of monthly budget', badge: '$340' }
+        ],
+        ctaLabel: 'Add Expense'
+      },
+      {
+        id: 'fintech-history',
+        screenName: 'Ledger',
+        headerTitle: 'Transactions',
+        headerSubtitle: 'Categorized spending log',
+        primaryMetricLabel: 'Entries',
+        primaryMetricValue: '42 Items',
+        cards: [
+          { title: 'Cloud Hosting Bill', subtitle: 'Subscriptions · Today', badge: '-$18.00' },
+          { title: 'Metro Commute Pass', subtitle: 'Transport · Yesterday', badge: '-$12.50' }
+        ],
+        ctaLabel: 'Filter Ledger'
+      },
+      {
+        id: 'fintech-reports',
+        screenName: 'Reports',
+        headerTitle: 'Spending Trends',
+        headerSubtitle: 'Monthly visual breakdown',
+        primaryMetricLabel: 'Savings Rate',
+        primaryMetricValue: '28%',
+        cards: [
+          { title: 'Category Comparison', subtitle: 'Down 6% vs prior month', badge: '-6%' },
+          { title: 'Export Statement', subtitle: 'Clean monthly summary', badge: 'CSV' }
+        ],
+        ctaLabel: 'Export Report'
+      }
+    ]
   },
   {
-    id: 'superbill-optimization',
-    title: 'Superbill Performance Optimization',
-    subtitle: 'Medical & Billing Menu Latency Reduction',
-    category: 'Performance Engineering',
-    description:
-      'Optimized Superbill template menu navigation to significantly improve the user experience.',
-    problemStatement:
-      'Superbill template menu navigation exhibited noticeable ~1000ms latency, creating friction for users executing repetitive high-frequency billing operations.',
-    solution:
-      'Identified navigation bottlenecks, eliminated redundant data serialization, implemented efficient memoization, and streamlined template rendering to achieve 98ms instantaneous response.',
+    id: 'job-search-app',
+    code: 'APP 05',
+    title: 'Job Search Application',
+    category: 'Productivity',
+    shortDescription:
+      'A career platform that helps job seekers discover opportunities and manage their applications.',
+    overview:
+      'Illustrative mobile career showcase pairing Flutter with a FastAPI search backend and Firebase user profiles for end-to-end application tracking.',
     features: [
-      'Template menu navigation performance overhaul',
-      'Reduced latency from ~1000ms (1.7s peak) down to 98ms',
-      'Over 90% latency reduction for high-frequency clinical workflows',
-      'Eliminated UI thread stalls and unnecessary widget re-renders',
-      'Smooth zero-lag navigation across extensive medical template hierarchies',
+      'Job discovery',
+      'Search and filtering',
+      'Saved jobs',
+      'Application tracking',
+      'User profiles'
     ],
-    achievement:
-      'Navigation time improved from approximately 1 second (1.7s peak) to 98 milliseconds.',
-    comparison: {
-      metric: 'Navigation Latency',
-      before: '~1,000ms (1.7s peak)',
-      after: '98ms',
-      unit: 'Latency (lower is better)',
-      improvementText: '90%+ reduction in menu navigation delay',
-    },
-    technologies: ['Flutter', 'Dart', 'Memory Profiling', 'Performance Engineering'],
-    featured: false,
-    badgeColor: 'from-violet-500 to-pink-500',
+    technologies: ['Flutter', 'Dart', 'FastAPI', 'Firebase'],
+    iconType: 'jobs',
+    accentFrom: '#8B5CF6',
+    accentTo: '#38BDF8',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'jobs-discover',
+        screenName: 'Discover',
+        headerTitle: 'Role Feed',
+        headerSubtitle: 'Filter by stack & location',
+        primaryMetricLabel: 'Matching Roles',
+        primaryMetricValue: '18 Open',
+        cards: [
+          { title: 'Flutter Engineer', subtitle: 'Remote · Full-Time', badge: 'Saved' },
+          { title: 'Mobile UI Developer', subtitle: 'Hybrid · Cross-Platform', badge: 'New' }
+        ],
+        ctaLabel: 'Filter Roles'
+      },
+      {
+        id: 'jobs-tracker',
+        screenName: 'Tracker',
+        headerTitle: 'Applications',
+        headerSubtitle: 'Pipeline stage visibility',
+        primaryMetricLabel: 'In Progress',
+        primaryMetricValue: '04 Active',
+        cards: [
+          { title: 'Mobile Product Studio', subtitle: 'Technical Interview Stage', badge: 'Stage 2' },
+          { title: 'Fintech App Team', subtitle: 'Application Submitted', badge: 'Sent' }
+        ],
+        ctaLabel: 'Update Status'
+      },
+      {
+        id: 'jobs-profile',
+        screenName: 'Profile',
+        headerTitle: 'Candidate Card',
+        headerSubtitle: 'Skills & resume quick-apply',
+        primaryMetricLabel: 'Profile Ready',
+        primaryMetricValue: 'Synced',
+        cards: [
+          { title: 'Flutter & Dart Stack', subtitle: 'BLoC · Riverpod · Firebase', badge: 'Ready' },
+          { title: 'Portfolio Links', subtitle: 'GitHub & Resume attached', badge: 'Active' }
+        ],
+        ctaLabel: 'Edit Profile'
+      }
+    ]
   },
-]
+  {
+    id: 'ai-productivity-app',
+    code: 'APP 06',
+    title: 'AI-Powered Productivity Application',
+    category: 'Productivity',
+    shortDescription:
+      'A productivity application integrating AI-assisted functionality to help users organize tasks and improve workflow efficiency.',
+    overview:
+      'Illustrative AI mobile companion combining Flutter UI with a Python + OpenAI API backend for smart task prioritization and daily planning.',
+    features: [
+      'Task management',
+      'Smart suggestions',
+      'AI assistant interface',
+      'Productivity dashboard',
+      'Notifications'
+    ],
+    technologies: ['Flutter', 'Dart', 'Python', 'OpenAI API'],
+    iconType: 'ai',
+    accentFrom: '#A78BFA',
+    accentTo: '#38BDF8',
+    githubUrl: null,
+    playStoreUrl: null,
+    appStoreUrl: null,
+    isDemoShowcase: true,
+    screens: [
+      {
+        id: 'ai-dashboard',
+        screenName: 'Focus',
+        headerTitle: 'Daily Planner',
+        headerSubtitle: 'Prioritized workflow blocks',
+        primaryMetricLabel: 'Tasks Today',
+        primaryMetricValue: '05 Blocks',
+        cards: [
+          { title: 'Ship Release Candidate', subtitle: 'Deep work · 09:30 AM', badge: 'High' },
+          { title: 'API Integration Review', subtitle: 'Team sync · 02:00 PM', badge: 'Next' }
+        ],
+        ctaLabel: 'Start Focus'
+      },
+      {
+        id: 'ai-assistant',
+        screenName: 'Assistant',
+        headerTitle: 'Smart Copilot',
+        headerSubtitle: 'Python + OpenAI suggestions',
+        primaryMetricLabel: 'Suggestions',
+        primaryMetricValue: '03 Ready',
+        cards: [
+          { title: 'Break Down Sprint Goal', subtitle: 'Auto-grouped into 3 subtasks', badge: 'AI' },
+          { title: 'Reschedule Low Priority', subtitle: 'Free up 45 min afternoon slot', badge: 'Tip' }
+        ],
+        ctaLabel: 'Apply Plan'
+      },
+      {
+        id: 'ai-alerts',
+        screenName: 'Insights',
+        headerTitle: 'Focus Reminders',
+        headerSubtitle: 'Smart notification cadence',
+        primaryMetricLabel: 'Completion',
+        primaryMetricValue: '4 / 5',
+        cards: [
+          { title: 'Morning Standup Brief', subtitle: 'Delivered at 09:00 AM', badge: 'Sent' },
+          { title: 'Evening Wrap-Up', subtitle: 'Summary scheduled 06:00 PM', badge: 'Queued' }
+        ],
+        ctaLabel: 'Configure'
+      }
+    ]
+  }
+];
