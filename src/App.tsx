@@ -1,90 +1,94 @@
-import { useState } from 'react'
-import { CustomCursor } from './components/UI/CustomCursor'
-import { ParticlesBackground } from './components/UI/ParticlesBackground'
-import { ScrollToTop } from './components/UI/ScrollToTop'
-import { ScrollProgressBar } from './components/UI/ScrollProgressBar'
-import { Navbar } from './components/Navbar/Navbar'
-import { Hero } from './components/Hero/Hero'
-import { About } from './components/About/About'
-import { Experience } from './components/Experience/Experience'
-import { Skills } from './components/Skills/Skills'
-import { Projects } from './components/Projects/Projects'
-import { Achievements } from './components/Achievements/Achievements'
-import { Education } from './components/Education/Education'
-import { CurrentFocus } from './components/CurrentFocus/CurrentFocus'
-import { GitHubShowcase } from './components/GitHub/GitHubShowcase'
-import { Contact } from './components/Contact/Contact'
-import { Footer } from './components/Footer/Footer'
-import { FloatingChatButton } from './components/AIChat/FloatingChatButton'
-import { AIChatModal } from './components/AIChat/AIChatModal'
+import { useCallback, useEffect, useState } from 'react';
+import { Info, X } from 'lucide-react';
+import { Footer } from './components/Footer';
+import { Navbar } from './components/Navbar';
+import { profile } from './data/profile';
+import { About } from './sections/About';
+import { ArchitectureLab } from './sections/ArchitectureLab';
+import { Capabilities } from './sections/Capabilities';
+import { Contact } from './sections/Contact';
+import { Education } from './sections/Education';
+import { Experience } from './sections/Experience';
+import { GitHub } from './sections/GitHub';
+import { Hero } from './sections/Hero';
+import { Projects } from './sections/Projects';
+import { Research } from './sections/Research';
+import { Skills } from './sections/Skills';
+import { downloadConfiguredResume } from './utils/resume';
 
 export function App() {
-  const [isAIChatOpen, setIsAIChatOpen] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => setNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  const handleDownloadResume = useCallback(async () => {
+    const result = await downloadConfiguredResume(profile.resumeUrl);
+    setNotice(result.message);
+  }, []);
+
+  const handlePlaceholderLinkClick = useCallback((label: string) => {
+    setNotice(
+      `${label} is a configurable demo placeholder. Update src/data/profile.ts or src/data/projects.ts.`
+    );
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#080812] text-white selection:bg-purple-500/30 selection:text-cyan-300">
-      {/* Scroll Reading Progress Bar */}
-      <ScrollProgressBar />
+    <div className="relative min-h-screen bg-[#070710] text-[#F8FAFC]">
+      {/* Neural Grid & Ambient Violet/Cyan Backdrop */}
+      <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-neural-grid opacity-55" />
+        <div className="absolute -top-48 left-1/3 w-[780px] h-[440px] rounded-full bg-gradient-to-r from-[#8B5CF6]/14 via-[#06B6D4]/10 to-[#3B82F6]/10 blur-[140px]" />
+      </div>
 
-      {/* Interactive Custom Desktop Cursor */}
-      <CustomCursor />
+      <Navbar
+        onDownloadResume={handleDownloadResume}
+        onPlaceholderLinkClick={handlePlaceholderLinkClick}
+      />
 
-      {/* Cyber Ambient Background Grid & Floating Particles */}
-      <ParticlesBackground />
-
-      {/* Sticky Futuristic Navigation */}
-      <Navbar />
-
-      {/* Main Content Flow */}
-      <main className="relative z-10 flex flex-col">
-        {/* Section 2: Hero Section */}
-        <Hero />
-
-        {/* Section 3: About Me */}
+      <main className="relative z-10">
+        <Hero
+          onDownloadResume={handleDownloadResume}
+          onPlaceholderLinkClick={handlePlaceholderLinkClick}
+        />
         <About />
-
-        {/* Section 5: Professional Experience Timeline */}
-        <Experience />
-
-        {/* Section 4: Technical Skills Arsenal */}
         <Skills />
-
-        {/* Section 6: Featured Projects & Superbill Optimization */}
-        <Projects />
-
-        {/* Section 7: Engineering Highlights (Metrics & Impact) */}
-        <Achievements />
-
-        {/* Section 8: Education Foundation */}
+        <Projects onPlaceholderLinkClick={handlePlaceholderLinkClick} />
+        <ArchitectureLab />
+        <Capabilities />
+        <Experience />
+        <Research />
+        <GitHub onPlaceholderLinkClick={handlePlaceholderLinkClick} />
         <Education />
-
-        {/* Section 9: Current Focus (Exploration & Research) */}
-        <CurrentFocus />
-
-        {/* Section 10: GitHub Showcase */}
-        <GitHubShowcase />
-
-        {/* Section 11: Contact & Collaboration Form */}
-        <Contact />
+        <Contact onPlaceholderLinkClick={handlePlaceholderLinkClick} />
       </main>
 
-      {/* Section 12: Footer */}
-      <Footer />
+      <Footer onPlaceholderLinkClick={handlePlaceholderLinkClick} />
 
-      {/* Navigation Utilities */}
-      <ScrollToTop />
-
-      {/* Bonus Feature: Bhuvaney AI Assistant */}
-      <FloatingChatButton
-        isOpen={isAIChatOpen}
-        onClick={() => setIsAIChatOpen((prev) => !prev)}
-      />
-      <AIChatModal
-        isOpen={isAIChatOpen}
-        onClose={() => setIsAIChatOpen(false)}
-      />
+      {/* Toast Notification */}
+      {notice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0C1020]/95 border border-[#06B6D4]/40 text-[#F8FAFC] shadow-[0_14px_40px_rgba(0,0,0,0.8)] backdrop-blur-md"
+        >
+          <Info className="w-4 h-4 text-[#06B6D4] shrink-0" />
+          <span className="text-xs sm:text-sm leading-snug">{notice}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss notification"
+            className="text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
